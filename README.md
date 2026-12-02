@@ -20,6 +20,7 @@ ovary-segmentation/
 ├── evaluate.py           # 逐体积计算重叠和边界指标
 ├── predict.py            # 导出三维卵巢掩码
 ├── review.py             # 双专家空切片分歧复核
+├── visualize.py          # 按同一体积和层号生成图像与预测对照
 ├── results/              # 本次研究的指标表和绘图脚本
 ├── tests/                # 数据、模型和评估测试
 └── README.md
@@ -76,11 +77,18 @@ python review.py --data-dir "path/to/USOVA3D" --split-file runs/baseline/split.j
 
 ## 可视化结果
 
-### 卵巢超声影像示例
+### 本项目的预测定位与切片复核
 
-![USOVA3D 真实卵巢超声示例，包含三个切面的专家标注及对应的三维视图](https://mdpi-res.com/applsci/applsci-12-01246/article_deploy/html/images/applsci-12-01246-g001-550.jpg)
+![本项目在 vol2 和 vol106 的逐层预测面积，分别标出 z=102 和 z=18](results/project_prediction_examples.png)
 
-图中赭色区域为专家标注的卵巢，其余彩色区域为卵泡。图 1 用于展示本项目的输入影像与解剖背景，本项目输出卵巢整体掩码。图片按出版方提供的版本展示。 [Potočnik 与 Šavc，2022，图 1](https://doi.org/10.3390/app12031246) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+曲线取自本项目第 7 轮权重在两个内部验证体积上的预测，已应用最大三维连通域筛选。纵轴是该层预测的卵巢前景像素数，Z 层号从 0 开始。图中标出的两层与下列命令生成的配对图一一对应。
+
+```bash
+python -m pip install matplotlib==3.9.2
+python visualize.py --data-dir "path/to/USOVA3D" --predictions-dir runs/validation/predictions --slice vol2:102 --slice vol106:18 --output runs/validation/examples.png
+```
+
+命令在本机把同一张切片的原始超声、双专家轮廓和模型预测并排显示。加入 `--profile-only` 可重绘上面的预测面积曲线。
 
 ### 训练曲线
 
