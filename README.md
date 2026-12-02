@@ -76,6 +76,12 @@ python review.py --data-dir "path/to/USOVA3D" --split-file runs/baseline/split.j
 
 ## 可视化结果
 
+### 卵巢超声影像示例
+
+![USOVA3D 真实卵巢超声示例，包含三个切面的专家标注及对应的三维视图](https://mdpi-res.com/applsci/applsci-12-01246/article_deploy/html/images/applsci-12-01246-g001-550.jpg)
+
+图中赭色区域为专家标注的卵巢，其余彩色区域为卵泡。图 1 用于展示本项目的输入影像与解剖背景，本项目输出卵巢整体掩码。图片按出版方提供的版本展示。 [Potočnik 与 Šavc，2022，图 1](https://doi.org/10.3390/app12031246) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 ### 训练曲线
 
 ![十轮训练损失及四个内部验证体积的平均三维 Dice，第七轮取得最高验证 Dice](training_curve.png)
