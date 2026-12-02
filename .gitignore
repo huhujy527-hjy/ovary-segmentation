@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+data/
+cache/
+runs/
+*.pt
+*.pth
+*.vtk
+*.npy
+*.npz
+USOVA3D*.zip

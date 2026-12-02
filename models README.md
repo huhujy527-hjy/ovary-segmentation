@@ -1,14 +1,5 @@
-# Model Weights
+# 模型权重
 
-Due to file size limit (>25MB), the trained model `best_2d_unet.pth` is not included in this repository.
+运行 [README 的训练命令](README.md#训练模型) 后，`runs/baseline/best.pt` 会保存内部验证平均 3D Dice 最高轮次的权重。权重同时保存模型结构、输入尺寸与二值化阈值。评估时使用同一次运行保存的 `split.json`。
 
-## How to get the model
-
-- Option 1: Run `python src/train.py` to train from scratch
-- Option 2: Contact me at huhujy527@gmail.com
-
-## Model performance
-
-- Dice coefficient: 0.9899
-- Best Dice: 0.9971
-- Tested on 32 validation slices
+本仓库中的训练曲线与评估表对应 USOVA3D 2019、标注者 1、种子 42、12 个训练体积和 4 个内部验证体积的实验。10 轮训练以第 7 轮权重最佳。使用最大三维连通域筛选时，在评估和推理命令加入 `--keep-largest-component`。
